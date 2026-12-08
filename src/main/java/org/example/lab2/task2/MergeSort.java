@@ -5,10 +5,10 @@ import java.util.List;
 
 public class MergeSort implements Sorting<Integer> {
     private void slice(List<Integer> nums, int start, int end) {
-        // если остался один элемент, дальше делить не надо
+        // если остался один элемент дальше делить не надо
         if (start >= end) return;
 
-        // находим середину списка
+        // с середины списка
         int middle = start + (end - start) / 2;
 
         // отдельно сортируем левую часть
@@ -21,7 +21,7 @@ public class MergeSort implements Sorting<Integer> {
         merge(nums, start, middle, end);
     }
 
-    // соединяем две части в правильном порядке
+    // соединяем две части они должны быть в правильном порядке
     private void merge(List<Integer> nums, int start, int middle, int end) {
         // копируем левую часть
         List<Integer> left = new ArrayList<>(
@@ -33,15 +33,15 @@ public class MergeSort implements Sorting<Integer> {
                 nums.subList(middle + 1, end + 1)
         );
 
-        // эти переменные нужны для перебора списков
+        //для перебора списков
         int i = 0;
         int j = 0;
         int k = start;
 
-        // сравниваем числа из двух частей
+        // сравнение чисел из двух частей
         while (i < left.size() && j < right.size()) {
 
-            // если слева число меньше или равно, ставим его первым
+            // если слева число меньше или равно ставим его первым
             if (left.get(i) <= right.get(j)) {
                 nums.set(k, left.get(i));
                 i++;
@@ -54,14 +54,14 @@ public class MergeSort implements Sorting<Integer> {
             k++;
         }
 
-        // если в левой части что-то осталось, добавляем это
+        // если в левой части что-то осталось добавляем
         while (i < left.size()) {
             nums.set(k, left.get(i));
             i++;
             k++;
         }
 
-        // если в правой части что-то осталось, тоже добавляем
+        // если в правой части что-то осталось тоже добавляем
         while (j < right.size()) {
             nums.set(k, right.get(j));
             j++;

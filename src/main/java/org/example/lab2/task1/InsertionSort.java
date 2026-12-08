@@ -5,21 +5,21 @@ import java.util.List;
 public class InsertionSort implements Sorting<Integer> {
     @Override
     public void sort(List<Integer> nums) {
-        // начинаем со второго элемента
+        // начинаем со второго элемента так как по первому (от него) сортируем
         for (int i = 1; i < nums.size(); i++) {
-            // запоминаем число, которое будем ставить на место
+            // запоминание числа которое будем ставить на место
             int current = nums.get(i);
 
             // смотрим на предыдущий элемент
             int j = i - 1;
 
-            // двигаем большие числа вправо
+            // большие числа двигаются вправо
             while (j >= 0 && nums.get(j) > current) {
                 nums.set(j + 1, nums.get(j));
                 j--;
             }
 
-            // ставим число на его правильное место
+            // число ставится на его правильное место
             nums.set(j + 1, current);
         }
     }

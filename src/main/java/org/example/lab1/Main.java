@@ -3,12 +3,12 @@ package org.example.lab1;
 import java.util.Stack;
 
 public class Main {
-    public static boolean isValid(String str) { // проверка правильности скобок в строке
-        Stack<Character> stack = new Stack<>(); // создание пустого стека в котором будут храненится открывающиеся скобоки
+    public static boolean isValid(String str) { // проверяем верные ли скобоки в строке
+        Stack<Character> stack = new Stack<>(); // создаем пустой стек в котором будет хранится открывающиеся скобоки
 
-        for (char c : str.toCharArray()) { // Переборка каждого символа строки по очереди
+        for (char c : str.toCharArray()) { // Перебераеи каждый символ строки по очереди
 
-            if (c == '(' || c == '[' || c == '{') { // Проверяка является ли символ открывающей скобкой
+            if (c == '(' || c == '[' || c == '{') { // Проверяем является ли символ открывающей скобкой
                 stack.push(c); // То добавляем открывающую скобку в стек
             } else { // Если символ не открывающая скобка
 

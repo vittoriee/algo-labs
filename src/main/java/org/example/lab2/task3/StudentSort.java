@@ -5,9 +5,9 @@ import java.util.Comparator;
 import java.util.List;
 
 public class StudentSort implements Sorting<Student> {
-    // сортируем список по выбранному правилу
+    // сортируем список
     private void mergeSort(List<Student> students, int start, int end, Comparator<Student> comparator) {
-        // если остался один элемент, он уже на месте
+        // если остался один элемент он уже на месте
         if (start >= end) {
             return;
         }
@@ -15,7 +15,7 @@ public class StudentSort implements Sorting<Student> {
         // находим середину
         int middle = start + (end - start) / 2;
 
-        // сортируем левую часть
+        // сортировка левой части
         mergeSort(students, start, middle, comparator);
 
         // сортируем правую часть
@@ -61,14 +61,14 @@ public class StudentSort implements Sorting<Student> {
             k++;
         }
 
-        // добавляем то, что осталось слева
+        // добавляем то что осталось слева
         while (i < left.size()) {
             students.set(k, left.get(i));
             i++;
             k++;
         }
 
-        // добавляем то, что осталось справа
+        // добавляем что осталось справа
         while (j < right.size()) {
             students.set(k, right.get(j));
             j++;
@@ -87,7 +87,7 @@ public class StudentSort implements Sorting<Student> {
                 Comparator.comparingInt(Student::getAge)
         );
 
-        // потом сортируем по имени, сохраняя порядок одинаковых имён
+        // потом сортируем по имени( сохраняя в порядке одинаковых имён)
         mergeSort(
                 students,
                 0,

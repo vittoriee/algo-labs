@@ -9,7 +9,7 @@ public class RadixSort implements Sorting<BigInteger> {
     public void sort(List<BigInteger> nums) {
         if (nums.isEmpty()) return;
 
-        // находим самое большое число
+        // нахождение самого большого числа
         BigInteger max = nums.get(0);
 
         for (BigInteger number : nums) {
@@ -26,7 +26,7 @@ public class RadixSort implements Sorting<BigInteger> {
 
         BigInteger exp = BigInteger.ONE;
 
-        // повторяем сортировку, пока не проверим все разряды
+        // повторяем сортировку пока не проверим все разряды
         while (max.divide(exp).compareTo(BigInteger.ZERO) > 0) {
             // раскладываем числа по корзинам
             for (BigInteger number : nums) {
@@ -42,7 +42,7 @@ public class RadixSort implements Sorting<BigInteger> {
 
             nums.clear();
 
-            // собираем числа обратно по порядку корзин
+            // собираем числа обратно по порядку
             for (List<BigInteger> bucket : buckets) {
                 nums.addAll(bucket);
 
